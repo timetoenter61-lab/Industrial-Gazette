@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Websites - The Industrial Gazette</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .website-showcase {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .website-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .website-list li {
+            margin: 15px 0;
+            padding: 35px 15px;
+            border: 4px double #1a1a1a;
+            background: #fdfaf3;
+        }
+
+        .website-list a {
+            color: #1a1a1a;
+            font-size: clamp(1.3rem, 5vw, 2.5rem);
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .website-list iframe {
+            display: block;
+            width: 100%;
+            height: 600px;
+            margin-top: 20px;
+            border: 1px solid #1a1a1a;
+            background: #fff;
+        }
+
+        .showcase-controls button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: 2px solid #1a1a1a;
+            background: #fdfaf3;
+            color: #1a1a1a;
+            font: bold 1rem 'Times New Roman', serif;
+            cursor: pointer;
+        }
+
+        .showcase-controls button:hover {
+            background: #d2b48c;
+        }
+    </style>
+</head>
+<body>
+    <div class="newspaper-container">
+        <header>
+            <div class="meta-data">
+                <span>Vol.1 PAGE 3 — No. 1</span>
+                <span>OUR WEBSITES</span>
+                <span>PRICE: A Free Read</span>
+            </div>
+            <h1 class="logo">ABLE AND CAPABLE WEB DESIGN COMPANY</h1>
+            <div class="motto">Importing Strategically for Regional Growth</div>
+        </header>
+
+        <main class="content">
+            <section class="website-showcase" aria-label="Our websites">
+                <h2>EXPLORE OUR WEBSITES</h2>
+                <p>Explore each home page below, or select its domain to visit the website.</p>
+                <ul class="website-list">
+                    <li>
+                        <a href="https://kineticmeasure.net">kineticmeasure.net</a>
+                        <iframe src="https://kineticmeasure.net" title="kineticmeasure.net home page" loading="lazy"></iframe>
+                    </li>
+                    <li>
+                        <a href="https://loaders.online">loaders.online</a>
+                        <iframe src="https://loaders.online" title="loaders.online home page" loading="lazy"></iframe>
+                    </li>
+                    <li>
+                        <a href="https://kineticmeasure.shop">kineticmeasure.shop</a>
+                        <iframe src="https://kineticmeasure.shop" title="kineticmeasure.shop home page" loading="lazy"></iframe>
+                    </li>
+                    <li>
+                        <a href="https://kineticmeasure.info">kineticmeasure.info</a>
+                        <iframe src="https://kineticmeasure.info" title="kineticmeasure.info home page" loading="lazy"></iframe>
+                    </li>
+                </ul>
+                <div class="showcase-controls" hidden>
+                    <button type="button" id="previous-site">Previous</button>
+                    <button type="button" id="toggle-rotation">Pause rotation</button>
+                    <button type="button" id="next-site">Next</button>
+                </div>
+            </section>
+
+            <nav class="page-nav" aria-label="Main page navigation">
+                <ul>
+                    <li><a href="index.html">Front Page</a></li>
+                    <li><a href="page 2.html">Rayleen Ravin</a></li>
+                    <li><a href="page 3.html">Our Websites</a></li>
+                    <li><a href="page 4.html">News</a></li>
+                    <li><a href="page 5.html">Contact</a></li>
+                    <li><a href="sales-page.html">Acquisition</a></li>
+                </ul>
+            </nav>
+        </main>
+        <footer class="newspaper-footer">
+            <p>&copy; 2026 THE INDUSTRIAL GAZETTE — ALL RIGHTS RESERVED</p>
+        </footer>
+    </div>
+    <script>
+        const showcase = document.querySelector('.website-showcase');
+        const sites = Array.from(document.querySelectorAll('.website-list li'));
+        const controls = document.querySelector('.showcase-controls');
+        const toggle = document.getElementById('toggle-rotation');
+        let currentSite = 0;
+        let timer = null;
+
+        function showSite(index) {
+            currentSite = (index + sites.length) % sites.length;
+            sites.forEach((site, siteIndex) => {
+                site.hidden = siteIndex !== currentSite;
+            });
+        }
+
+        function pauseRotation() {
+            if (timer !== null) {
+                clearInterval(timer);
+                timer = null;
+            }
+            toggle.textContent = 'Play rotation';
+        }
+
+        function playRotation() {
+            if (timer === null) {
+                timer = setInterval(() => showSite(currentSite + 1), 7000);
+            }
+            toggle.textContent = 'Pause rotation';
+        }
+
+        document.getElementById('previous-site').addEventListener('click', () => {
+            pauseRotation();
+            showSite(currentSite - 1);
+        });
+        document.getElementById('next-site').addEventListener('click', () => {
+            pauseRotation();
+            showSite(currentSite + 1);
+        });
+        toggle.addEventListener('click', () => {
+            if (timer === null) {
+                playRotation();
+            } else {
+                pauseRotation();
+            }
+        });
+        showcase.addEventListener('mouseenter', pauseRotation);
+        showcase.addEventListener('focusin', pauseRotation);
+        window.addEventListener('blur', () => {
+            setTimeout(() => {
+                if (document.activeElement.tagName === 'IFRAME' && showcase.contains(document.activeElement)) {
+                    pauseRotation();
+                }
+            }, 0);
+        });
+
+        showSite(0);
+        controls.hidden = false;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            pauseRotation();
+        } else {
+            playRotation();
+        }
+    </script>
+</body>
+</html>

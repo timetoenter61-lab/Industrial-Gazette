@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction - The Industrial Gazette</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #111;
+            color: #f4ecd8;
+            font-family: 'Times New Roman', serif;
+            text-align: center;
+        }
+
+        header, footer {
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(2rem, 6vw, 3rem);
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        .countdown {
+            display: inline-block;
+            margin: 12px 0 0;
+            padding: 10px 24px;
+            border: 3px double #f4ecd8;
+            font-size: 1.25rem;
+        }
+
+        .countdown strong {
+            font-size: 2rem;
+        }
+
+        .countdown[hidden] {
+            display: none;
+        }
+
+        .comic {
+            display: block;
+            width: 100%;
+            max-width: 1024px;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        footer a {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 2px solid #f4ecd8;
+            color: #f4ecd8;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            background: #f4ecd8;
+            color: #111;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Introduction</h1>
+        <p>An example of a 10-second introduction page</p>
+        <div class="countdown" id="countdown" hidden>
+            <span>Time remaining:</span>
+            <strong id="seconds">10</strong> seconds
+        </div>
+        <p id="countdown-status" role="status"></p>
+        <noscript><p>Enable JavaScript to see the countdown.</p></noscript>
+    </header>
+
+    <main>
+        <img class="comic" src="Comic2.png" alt="A four-panel comic introducing a trailer-mounted belt-weigh system, from welding in the workshop to the completed machine.">
+    </main>
+
+    <footer>
+        <nav aria-label="Main page navigation" style="text-align: center; margin-bottom: 20px;">
+            <a href="index.html" style="display: inline-block; padding: 12px 20px; border: 2px solid #f4ecd8; color: #f4ecd8; text-decoration: none; margin: 5px; font-weight: bold;">Front Page</a>
+            <a href="page 2.html" style="display: inline-block; padding: 12px 20px; border: 2px solid #f4ecd8; color: #f4ecd8; text-decoration: none; margin: 5px; font-weight: bold;">Rayleen Ravin</a>
+            <a href="page 3.html" style="display: inline-block; padding: 12px 20px; border: 2px solid #f4ecd8; color: #f4ecd8; text-decoration: none; margin: 5px; font-weight: bold;">Our Websites</a>
+            <a href="page 5.html" style="display: inline-block; padding: 12px 20px; border: 2px solid #f4ecd8; color: #f4ecd8; text-decoration: none; margin: 5px; font-weight: bold;">Contact</a>
+            <a href="sales-page.html" style="display: inline-block; padding: 12px 20px; border: 2px solid #f4ecd8; color: #f4ecd8; text-decoration: none; margin: 5px; font-weight: bold;">Acquisition</a>
+        </nav>
+    </footer>
+
+    <script>
+        const countdown = document.getElementById('countdown');
+        const seconds = document.getElementById('seconds');
+        const status = document.getElementById('countdown-status');
+        const endTime = Date.now() + 10000;
+
+        countdown.hidden = false;
+        const timer = setInterval(() => {
+            const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+            seconds.textContent = remaining;
+            if (remaining === 0) {
+                clearInterval(timer);
+                status.textContent = 'Introduction complete. Take your time exploring the comic.';
+            }
+        }, 100);
+    </script>
+</body>
+</html>

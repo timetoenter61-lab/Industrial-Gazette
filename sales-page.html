@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Catalogue - The Industrial Gazette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="newspaper-container">
+        <header>
+            <div class="meta-data">
+                <span>Vol.1 — No. 1</span>
+                <span>SUPPLEMENTARY CATALOGUE</span>
+                <span>MAY 10, 2026</span>
+            </div>
+            <h1 class="logo">The Industrial Gazette </h1>
+            <div class="motto">"Tools for the Modern Age"</div>
+        </header>
+
+        <main class="content">
+            <h2 style="text-align: center; border-bottom: 2px solid #1a1a1a; padding-bottom: 10px;">
+                OFFICIAL REQUISITION LIST
+            </h2>
+
+            <!-- Product Grid -->
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="image-placeholder">Web site single page with showcase section suitable for regional businesses or personal sites</div>
+                    <h4>SINGLE PAGE SITE WITH SHOWCASE SECTION</h4>
+                    <p>New regional scanning tech.</p>
+                    <span class="price">180.00 AUD</span>
+                    <button class="add-to-cart">ADD TO ORDER</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-placeholder">three page Site Home, About, Contact</div>
+                    <h4>THREE PAGE SITE</h4>
+                    <p>Home, About, Contact pages for regional businesses or personal sites.</p>
+                    <span class="price">350.00 AUD</span>
+                    <button class="add-to-cart">ADD TO ORDER</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-placeholder">Remote Web Site monitoring development Custom sites</div>
+                    <h4>We offer a free montoring package with most of our hardware, if its just the code your after we can help too.</h4>
+                    <p>A monitoring page with serverless back end and light code for machine and farm monitoring  apprx. 350.00 AUD.</p>
+                    <span class="price">350.00 AUD</span>
+                    <button class="add-to-cart">ADD TO ORDER</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="image-placeholder">Android Design and Development</div>
+                    <h4>$65.00 AUD /hour</h4>
+                    <p>Android Apps normally take about 40-hors development per project.</p>
+                    <span class="price">100.00  AUD per page </span>
+                    <button class="add-to-cart">ADD TO ORDER</button>
+                </div>
+            </div>
+
+            <!-- The Order Slip (Cart) -->
+            <aside class="shopping-cart">
+                <h3>YOUR ORDER SLIP</h3>
+                <ul id="cart-items">
+                    <li>No items selected.</li>
+                </ul>
+                <div class="cart-total">TOTAL: AUD</div>
+                <button class="checkout-btn">SUBMIT REQUISITION</button>
+            </aside>
+            
+            <nav class="page-nav" aria-label="Main page navigation" style="margin-top: 20px;">
+                <ul>
+                    <li><a href="index.html">Front Page</a></li>
+                    <li><a href="page 2.html">Rayleen Ravin</a></li>
+                    <li><a href="page 3.html">Our Websites</a></li>
+                    <li><a href="page 4.html">News</a></li>
+                    <li><a href="page 5.html">Contact</a></li>
+                    <li><a href="sales-page.html">Acquisition</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+
+    <!-- JavaScript for the Math -->
+    <script>
+        let total = 0;
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.querySelector('.cart-total');
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const card = button.parentElement;
+                const name = card.querySelector('h4').innerText;
+                const priceText = card.querySelector('.price').innerText;
+                
+                // Converts £12.50 into 12.50
+                const price = parseFloat(priceText.replace('£', '')) || 0;
+
+                if (total === 0) cartItems.innerHTML = '';
+
+                const li = document.createElement('li');
+                li.style.listStyle = "none";
+                li.style.borderBottom = "1px dotted #ccc";
+                li.innerText = `${name} — ${priceText}`;
+                cartItems.appendChild(li);
+
+                total += price;
+                cartTotal.innerText = `TOTAL: £${total.toFixed(2)}`;
+            });
+        });
+
+        document.querySelector('.checkout-btn').addEventListener('click', () => {
+            if(total === 0) {
+                alert("Your order slip is empty!");
+            } else {
+                alert("Order Requisition Submitted! Total: AUD" + total.toFixed(2));
+                // Optional: clear cart
+                total = 0;
+                cartItems.innerHTML = '<li>No items selected.</li>';
+                cartTotal.innerText = 'TOTAL: £0.00';
+            }
+        });
+    </script>
+
+</body>
+</html>
